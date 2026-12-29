@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="si" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>කටුවන රෙදි බෝල | මැෂිමෙන් නිමවූ ශක්තිමත් කල්පවතින රෙදි බෝල</title>
+
+    <!-- Google Fonts: Gemunu Libre (Display Headings) & Noto Sans Sinhala (UI/Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gemunu+Libre:wght@600;700;800&family=Inter:wght@500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Gemunu Libre"', '"Noto Sans Sinhala"', 'sans-serif'],
+                        sans: ['"Noto Sans Sinhala"', '"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        charcoal: {
+                            DEFAULT: '#121518',
+                            soft: '#1D2227',
+                            line: '#2E353D',
+                        },
+                        crimson: {
+                            DEFAULT: '#B91C1C',
+                            dark: '#991B1B',
+                            bright: '#DC2626',
+                        },
+                        ochre: {
+                            DEFAULT: '#D97706',
+                            light: '#F59E0B',
+                        },
+                        paper: '#F7F7F5',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Noto Sans Sinhala', 'Inter', sans-serif;
+            background-color: #FFFFFF;
+            color: #121518;
+        }
+        /* Live Glass / Backdrop Blur Effects */
+        .live-glass-header {
+            background-color: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(12px) saturate(140%);
+            -webkit-backdrop-filter: blur(12px) saturate(140%);
+        }
+        .live-glass-panel {
+            background-color: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .live-glass-toast {
+            background-color: rgba(18, 21, 24, 0.88);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        /* Crisp industrial double-stitch divider */
+        .seam-divider {
+            border-top: 2px dashed rgba(18, 21, 24, 0.22);
+        }
+        .seam-divider-light {
+            border-top: 2px dashed rgba(245, 158, 11, 0.35);
+        }
+        /* Subtle diagonal weave for hero dark panel only */
+        .industrial-grid {
+            background-color: #121518;
+            background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+        /* Sharp offset shadow for bold editorial cards */
+        .offset-card {
+            box-shadow: 6px 6px 0px #121518;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, backdrop-filter 0.22s ease;
+        }
+        .offset-card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0px #B91C1C;
+        }
+        .offset-btn {
+            box-shadow: 4px 4px 0px #121518;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .offset-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #121518;
+        }
+        /* Subtle live blur transition on product photos */
+        .product-img-blur {
+            transition: filter 0.35s ease, transform 0.35s ease;
+        }
+        .offset-card:hover .product-img-blur {
+            filter: blur(0.6px) saturate(1.08);
+            transform: scale(1.03);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-crimson selection:text-white">
+
+    <!-- 1. Top Strip & Sticky Glass Navigation -->
+    <div class="bg-crimson text-white text-xs sm:text-sm font-bold py-2 px-4 text-center tracking-wide">
+        කටුවන නිෂ්පාදනයක් • දිවයින පුරා ආරක්ෂිත බෙදාහැරීම • තොග සහ සිල්ලර ඇණවුම්
+    </div>
+
+    <header id="mainHeader" class="sticky top-0 z-50 live-glass-header border-b-2 border-charcoal transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Mark - Wide Banner -->
+                <a href="#home" class="flex items-center shrink-0">
+                    <div class="h-14 w-44 sm:w-52 bg-white/90 border-2 border-charcoal overflow-hidden flex items-center justify-center rounded-sm">
+                        <img
+                            src="images/bola2.jpg"
+                            alt="කටුවන රෙදි බෝල"
+                            class="w-full h-full object-cover object-center"
+                            onerror="this.onerror=null; this.src='https://placehold.co/220x60/FFFFFF/121518?text=කටුවන+රෙදි+බෝල';"
+                        >
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-8 font-bold text-sm text-charcoal">
+                    <a href="#home" class="hover:text-crimson transition-colors">මුල් පිටුව</a>
+                    <a href="#features" class="hover:text-crimson transition-colors">විශේෂාංග</a>
+                    <a href="#products" class="hover:text-crimson transition-colors">නිෂ්පාදන</a>
+                    <a href="#order" class="bg-crimson hover:bg-crimson-dark text-white px-5 py-2.5 border-2 border-charcoal offset-btn flex items-center gap-2">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        <span>ඇණවුම් කරන්න</span>
+                        <span id="navCartCount" class="hidden bg-ochre-light text-charcoal text-xs font-extrabold px-1.5 py-0.5 border border-charcoal">0</span>
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Toggle -->
+                <div class="flex items-center gap-3 md:hidden">
+                    <a href="#order" class="relative p-2 border-2 border-charcoal bg-paper/90 text-charcoal">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span id="mobileCartCount" class="hidden absolute -top-2 -right-2 bg-crimson text-white text-[10px] font-extrabold w-5 h-5 border border-charcoal flex items-center justify-center">0</span>
+                    </a>
+                    <button id="mobileMenuBtn" class="p-2 border-2 border-charcoal bg-white/90 text-charcoal" aria-label="මෙනුව විවෘත කරන්න">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden live-glass-header border-t-2 border-charcoal px-4 py-4 space-y-2">
+            <a href="#home" class="mobile-link block px-4 py-3 font-bold text-charcoal border border-transparent hover:border-charcoal hover:bg-paper/80">මුල් පිටුව</a>
+            <a href="#features" class="mobile-link block px-4 py-3 font-bold text-charcoal border border-transparent hover:border-charcoal hover:bg-paper/80">විශේෂාංග</a>
+            <a href="#products" class="mobile-link block px-4 py-3 font-bold text-charcoal border border-transparent hover:border-charcoal hover:bg-paper/80">නිෂ්පාදන</a>
+            <a href="#order" class="mobile-link block text-center mt-2 bg-crimson text-white px-4 py-3 font-bold border-2 border-charcoal">දැන් ඇණවුම් කරන්න</a>
+        </div>
+    </header>
+
+    <!-- 2. High-Contrast Hero Section -->
+    <section id="home" class="industrial-grid text-white border-b-4 border-ochre">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                <!-- Left Copy (7 cols) -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-block bg-ochre text-charcoal font-extrabold text-xs sm:text-sm px-4 py-2 border-2 border-white tracking-wider">
+                        මැෂිමෙන් නිමවූ • ශක්තිමත් • කල්පවතින
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.16] tracking-wide">
+                        <span class="block text-ochre-light font-semibold">ශක්තිමත් මැහුමෙන්</span>
+                        <span class="block text-white">නිමවූ කල්පවතින</span>
+                        <span class="block text-crimson-bright mt-1">කටුවන රෙදි බෝල</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-stone-300 leading-relaxed max-w-2xl pt-2 font-normal">
+                        නවීන මැෂින් තාක්ෂණයෙන් නිමවන ලද, ඉහළ කල්පැවැත්මක් සහ ශක්තියක් ඇති රෙදි බෝල. තොග සහ සිල්ලර මිලට දැන්ම ඇණවුම් කරන්න.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-3">
+                        <a href="#order" class="bg-crimson hover:bg-crimson-dark text-white font-extrabold text-base sm:text-lg px-8 py-4 border-2 border-white shadow-[5px_5px_0px_#F59E0B] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[3px_3px_0px_#F59E0B] transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                            <span>දැන් ඇණවුම් කරන්න</span>
+                        </a>
+                        <a href="#products" class="bg-transparent hover:bg-white hover:text-charcoal text-white font-extrabold text-base sm:text-lg px-8 py-4 border-2 border-stone-400 transition-colors flex items-center justify-center gap-2">
+                            <span>වර්ග බලන්න</span>
+                            <i data-lucide="arrow-down-right" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+
+                    <div class="pt-6 seam-divider-light grid grid-cols-3 gap-4 max-w-xl">
+                        <div>
+                            <p class="text-xl sm:text-2xl font-extrabold text-ochre-light">100%</p>
+                            <p class="text-xs sm:text-sm font-semibold text-stone-300">ශක්තිමත් රෙදි පටි</p>
+                        </div>
+                        <div class="border-l-2 border-dashed border-stone-600 pl-4">
+                            <p class="text-xl sm:text-2xl font-extrabold text-white">දිගු</p>
+                            <p class="text-xs sm:text-sm font-semibold text-stone-300">කල්පැවැත්ම</p>
+                        </div>
+                        <div class="border-l-2 border-dashed border-stone-600 pl-4">
+                            <p class="text-xl sm:text-2xl font-extrabold text-crimson-bright">ශක්තිමත්</p>
+                            <p class="text-xs sm:text-sm font-semibold text-stone-300">නිමාව</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Custom Double-Stitched Cloth Ball Photo Card (5 cols) -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-sm bg-charcoal-soft/90 backdrop-blur-md border-4 border-ochre p-6 sm:p-8 shadow-[10px_10px_0px_#B91C1C]">
+                        <div class="flex justify-between items-center text-[11px] font-bold text-ochre-light tracking-widest uppercase mb-4 border-b border-dashed border-stone-600 pb-2">
+                            <span>SPEC: DOUBLE-LOCK STITCH</span>
+                            <span>KATUWANA</span>
+                        </div>
+
+                        <div class="relative w-full aspect-[4/3] overflow-hidden rounded-xl border-2 border-[#f59e0b] bg-charcoal shadow-2xl">
+                            <img
+                                src="images/bola1.jpg"
+                                alt="කටුවන රෙදි බෝල"
+                                class="w-full h-full object-cover object-center rounded-xl"
+                                onerror="this.onerror=null; this.src='https://placehold.co/800x600/1D2227/F59E0B?text=Katuwana+Redi+Bola+(images/bola1.jpg)';"
+                            >
+                        </div>
+
+                        <div class="mt-5 flex justify-between items-center bg-charcoal border-2 border-stone-600 px-4 py-2.5">
+                            <span class="text-xs font-bold text-stone-300">අමුද්‍රව්‍යය</span>
+                            <span class="text-xs font-extrabold text-ochre-light">ශක්තිමත් රෙදි පටි</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Why Choose Us / Strength Features -->
+    <section id="features" class="py-16 sm:py-24 bg-paper border-b-2 border-charcoal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 pb-6 border-b-2 border-charcoal">
+                <div>
+                    <span class="inline-block bg-charcoal text-ochre-light text-xs font-extrabold px-3 py-1 mb-3 tracking-wider">විශේෂාංග</span>
+                    <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-charcoal">කටුවන රෙදි බෝල වල ශක්තිය</h2>
+                </div>
+                <p class="text-sm sm:text-base text-stone-700 max-w-md font-medium">
+                    සාමාන්‍ය අතින් මසන බෝල වලට වඩා බොහෝ සෙයින් ශක්තිමත්, දිගු කලක් පාවිච්චි කළ හැකි උසස් ප්‍රමිතියෙන් නිමවා ඇත.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white/90 backdrop-blur-sm border-2 border-charcoal p-6 offset-card flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-crimson text-white border-2 border-charcoal flex items-center justify-center mb-5">
+                            <i data-lucide="settings" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-extrabold text-crimson">01</span>
+                        <h3 class="text-xl font-extrabold text-charcoal mt-1 mb-2">නිවැරදි මැෂින් මැහුම</h3>
+                        <p class="text-sm text-stone-600 leading-relaxed">
+                            සෑම කැබැල්ලක්ම එකම ප්‍රමිතියකට, තදින් සහ නොගැලවෙන සේ නවීන මැහුම් මැෂින් මඟින් සම්බන්ධ කර ඇත.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-charcoal/95 backdrop-blur-sm text-white border-2 border-charcoal p-6 offset-card flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-ochre text-charcoal border-2 border-white flex items-center justify-center mb-5">
+                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-extrabold text-ochre-light">02</span>
+                        <h3 class="text-xl font-extrabold text-white mt-1 mb-2">විශිෂ්ට කල්පැවැත්ම</h3>
+                        <p class="text-sm text-stone-300 leading-relaxed">
+                            එළවළු වගාවේ ගස් බැඳීමට මෙන්ම ඔබේ ඕනෑම එදිනෙදා ගැටගැසීමේ කටයුත්තකට ඉතා ශක්තිමත්ව සහ පහසුවෙන් භාවිත කළ හැකිය.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white/90 backdrop-blur-sm border-2 border-charcoal p-6 offset-card flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-ochre text-charcoal border-2 border-charcoal flex items-center justify-center mb-5">
+                            <i data-lucide="layers" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-extrabold text-ochre">03</span>
+                        <h3 class="text-xl font-extrabold text-charcoal mt-1 mb-2">ශක්තිමත් රෙදි සහ නූල්</h3>
+                        <p class="text-sm text-stone-600 leading-relaxed">
+                            ඉක්මනින් නොඉරෙන, ශක්තිමත්, උසස් තත්ත්වයේ ඝනකම රෙදි සහ ශක්තිමත් නූල් යොදාගෙන ඇත.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white/90 backdrop-blur-sm border-2 border-charcoal p-6 offset-card flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-emerald-700 text-white border-2 border-charcoal flex items-center justify-center mb-5">
+                            <i data-lucide="check-square" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-extrabold text-emerald-700">04</span>
+                        <h3 class="text-xl font-extrabold text-charcoal mt-1 mb-2">ආකර්ෂණීය නිමාව</h3>
+                        <p class="text-sm text-stone-600 leading-relaxed">
+                            ගැටගැසීමේදී ඔබේ දෑත් නොකැපෙන ලෙසත්, ගස්වලට තුවාල නොවන ලෙසත් ඉතා මෘදුව හා ශක්තිමත්ව නිපදවා ඇත.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Products Showcase -->
+    <section id="products" class="py-16 sm:py-24 bg-white border-b-2 border-charcoal">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="inline-block bg-crimson text-white text-xs font-extrabold px-3 py-1 mb-3 tracking-wider">නිෂ්පාදන</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-charcoal">ඔබේ අවශ්‍යතාවයට ගැලපෙන වර්ගය</h2>
+                <p class="text-stone-600 mt-3 font-medium">අවශ්‍ය වර්ගය තෝරා “කූඩයට එක් කරන්න” බොත්තම ඔබන්න.</p>
+            </div>
+
+            <div id="productGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Products rendered via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Interactive Cart & WhatsApp Order Form -->
+    <section id="order" class="py-16 sm:py-24 bg-paper">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12 pb-5 border-b-2 border-charcoal">
+                <span class="inline-block bg-charcoal text-white text-xs font-extrabold px-3 py-1 mb-3 tracking-wider">ඇණවුම් කරන්න</span>
+                <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-charcoal">WhatsApp හරහා කෙලින්ම ඇණවුම් කරන්න</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Cart Summary & Form (8 cols) -->
+                <div class="lg:col-span-8 live-glass-panel border-2 border-charcoal p-6 sm:p-8 shadow-[8px_8px_0px_#121518]">
+                    <!-- Cart Box -->
+                    <div class="bg-paper/90 border-2 border-charcoal p-5 mb-8">
+                        <div class="flex justify-between items-center pb-3 mb-4 border-b-2 border-dashed border-charcoal/25">
+                            <h3 class="font-extrabold text-charcoal flex items-center gap-2 text-lg">
+                                <i data-lucide="shopping-cart" class="w-5 h-5 text-crimson"></i>
+                                <span>තෝරාගත් භාණ්ඩ කූඩය</span>
+                            </h3>
+                            <button id="clearCartBtn" type="button" class="hidden text-xs font-bold text-crimson underline">කූඩය හිස් කරන්න</button>
+                        </div>
+                        <div id="cartItemsContainer" class="space-y-3 text-sm">
+                            <p class="text-stone-600 font-medium">තවම භාණ්ඩ තෝරාගෙන නැත. ඉහත නිෂ්පාදන වලින් එකක් කූඩයට එක් කරන්න.</p>
+                        </div>
+                        <div id="cartTotalRow" class="hidden mt-5 pt-4 border-t-2 border-charcoal flex justify-between items-center">
+                            <span class="font-extrabold text-charcoal text-base sm:text-lg">මුළු මුදල:</span>
+                            <span id="cartTotalAmount" class="font-extrabold text-crimson text-2xl">රු. 0</span>
+                        </div>
+                    </div>
+
+                    <!-- Customer Details Form -->
+                    <form id="orderForm" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="customerName" class="block text-sm font-extrabold text-charcoal mb-1.5">ඔබේ නම *</label>
+                                <input type="text" id="customerName" required placeholder="උදා: නිමල් පෙරේරා" class="w-full px-4 py-3 border-2 border-charcoal bg-white/95 focus:outline-none focus:border-crimson font-medium">
+                            </div>
+                            <div>
+                                <label for="customerPhone" class="block text-sm font-extrabold text-charcoal mb-1.5">දුරකථන අංකය *</label>
+                                <input type="tel" id="customerPhone" required placeholder="07X XXX XXXX" class="w-full px-4 py-3 border-2 border-charcoal bg-white/95 focus:outline-none focus:border-crimson font-medium">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="customerAddress" class="block text-sm font-extrabold text-charcoal mb-1.5">බෙදාහැරීමේ ලිපිනය *</label>
+                            <textarea id="customerAddress" rows="2" required placeholder="නිවසේ ලිපිනය සහ නගරය" class="w-full px-4 py-3 border-2 border-charcoal bg-white/95 focus:outline-none focus:border-crimson font-medium"></textarea>
+                        </div>
+
+                        <div>
+                            <label for="orderNote" class="block text-sm font-extrabold text-charcoal mb-1.5">අමතර සටහන් (වර්ණ හෝ විශේෂ අවශ්‍යතා)</label>
+                            <input type="text" id="orderNote" placeholder="උදා: රතු සහ කහ පාට මිශ්‍ර කරන්න" class="w-full px-4 py-3 border-2 border-charcoal bg-white/95 focus:outline-none focus:border-crimson font-medium">
+                        </div>
+
+                        <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-lg py-4 border-2 border-charcoal offset-btn flex items-center justify-center gap-3">
+                            <i data-lucide="message-circle" class="w-6 h-6"></i>
+                            <span>WhatsApp ඇණවුම් පණිවිඩය සාදන්න</span>
+                        </button>
+                    </form>
+
+                    <!-- Generated Message Box -->
+                    <div id="orderConfirmationBox" class="hidden mt-8 p-5 bg-emerald-50/95 backdrop-blur-sm border-2 border-emerald-800 space-y-4">
+                        <h4 class="font-extrabold text-emerald-900 text-lg flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-5 h-5"></i>
+                            <span>ඇණවුම් සටහන සූදානම්!</span>
+                        </h4>
+                        <pre id="orderSummaryPreview" class="whitespace-pre-wrap font-sans text-sm text-charcoal bg-white p-4 border-2 border-charcoal"></pre>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <a id="whatsappDirectLink" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 text-center bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold py-3 px-4 border-2 border-charcoal">
+                                WhatsApp Open කරන්න
+                            </a>
+                            <button id="copyOrderBtn" type="button" class="flex-1 bg-white hover:bg-stone-100 text-charcoal font-extrabold py-3 px-4 border-2 border-charcoal">
+                                පණිවිඩය Copy කරන්න
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Contact Info (4 cols) -->
+                <div class="lg:col-span-4 space-y-6">
+                    <div class="bg-charcoal/95 backdrop-blur-md text-white border-2 border-charcoal p-6 sm:p-7 shadow-[6px_6px_0px_#D97706] space-y-5">
+                        <h3 class="text-2xl font-extrabold text-ochre-light">සම්බන්ධ වන්න</h3>
+                        <p class="text-sm text-stone-300 leading-relaxed">
+                            ගොවි මහතුන්, හාඩ්වෙයාර් වෙළඳසැල් සහ තොග ගැනුම්කරුවන් සඳහා විශේෂ මිල ගණන්.
+                        </p>
+                        <div class="space-y-4 pt-2 seam-divider-light">
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-ochre-light shrink-0 mt-0.5"></i>
+                                <div>
+                                    <p class="text-xs text-stone-400 font-bold">ලිපිනය</p>
+                                    <p class="text-sm font-bold">සිරිසෙවන,පංගම්විලයාය,කටුවන</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="navigation" class="w-5 h-5 text-ochre-light shrink-0 mt-0.5"></i>
+                                <div>
+                                    <p class="text-xs text-stone-400 font-bold">Location</p>
+                                    <a href="https://www.google.com/maps/search/?api=1&query=Katuwana,+Sri+Lanka,+82500" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-ochre-light hover:underline">
+                                        Katuwana, Sri Lanka, 82500
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="phone" class="w-5 h-5 text-ochre-light shrink-0 mt-0.5"></i>
+                                <div>
+                                    <p class="text-xs text-stone-400 font-bold">දුරකථන / WhatsApp</p>
+                                    <p class="text-sm font-bold">+94 71 940 9900</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="facebook" class="w-5 h-5 text-ochre-light shrink-0 mt-0.5"></i>
+                                <div>
+                                    <p class="text-xs text-stone-400 font-bold">Facebook Page</p>
+                                    <a href="https://web.facebook.com/profile.php?id=61590361422498" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-ochre-light hover:underline inline-flex items-center gap-1">
+                                        <span>කටුවන රෙදි බෝල FB Page</span>
+                                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="truck" class="w-5 h-5 text-ochre-light shrink-0 mt-0.5"></i>
+                                <div>
+                                    <p class="text-xs text-stone-400 font-bold">බෙදාහැරීම</p>
+                                    <p class="text-sm font-bold">දිවයින පුරා (Cash on Delivery / Courier)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal text-stone-300 border-t-4 border-crimson py-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4 text-sm">
+            <div>
+                <p class="font-extrabold text-white text-base">කටුවන රෙදි බෝල</p>
+                <p class="text-xs text-stone-400 mt-1">මැෂිමෙන් නිමවූ ශක්තිමත් කල්පවතින රෙදි බෝල</p>
+            </div>
+            <p class="text-xs text-stone-400">© <span id="yearSpan">2026</span> කටුවන රෙදි බෝල. සියලු හිමිකම් ඇවිරිණි.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 live-glass-toast text-white border-2 border-ochre-light px-5 py-3 shadow-[5px_5px_0px_#B91C1C] font-bold text-sm"></div>
+
+    <script>
+        const WHATSAPP_NUMBER = '94719409900';
+
+        const products = [
+            {
+                id: 'adhena-diga-pati-wholesale',
+                name: 'ඇදෙන දිගපටි රෙදි බෝල',
+                badge: 'තොග',
+                price: 280,
+                unit: 'තොග මිල',
+                image: 'images/bola3.jpg',
+                desc: 'ඇදෙන සුළු ශක්තිමත් දිගපටි රෙදි බෝල — තොග ඇණවුම් සඳහා.',
+                accent: 'bg-ochre text-charcoal'
+            },
+            {
+                id: 'adhena-diga-pati-retail',
+                name: 'ඇදෙන දිගපටි රෙදි බෝල',
+                badge: 'සිල්ලර',
+                price: 330,
+                unit: 'සිල්ලර මිල',
+                image: 'images/bola3.jpg',
+                desc: 'ඇදෙන සුළු ශක්තිමත් දිගපටි රෙදි බෝල — සිල්ලර ඇණවුම් සඳහා.',
+                accent: 'bg-crimson text-white'
+            },
+            {
+                id: 'thani-pati-wholesale',
+                name: 'තනි පටි රෙදි බෝල',
+                badge: 'තොග',
+                price: 310,
+                unit: 'තොග මිල',
+                image: 'images/bola4.jpg',
+                desc: 'ඝනකම තනි පටි රෙදි බෝල — තොග ඇණවුම් සඳහා.',
+                accent: 'bg-charcoal text-ochre-light'
+            },
+            {
+                id: 'thani-pati-retail',
+                name: 'තනි පටි රෙදි බෝල',
+                badge: 'සිල්ලර',
+                price: 360,
+                unit: 'සිල්ලර මිල',
+                image: 'images/bola4.jpg',
+                desc: 'ඝනකම තනි පටි රෙදි බෝල — සිල්ලර ඇණවුම් සඳහා.',
+                accent: 'bg-emerald-700 text-white'
+            }
+        ];
+
+        let cart = [];
+
+        function formatLKR(amount) {
+            return 'රු. ' + Number(amount).toLocaleString('en-US');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = products.map(p => `
+                <div class="bg-white/90 backdrop-blur-sm border-2 border-charcoal p-5 offset-card flex flex-col justify-between">
+                    <div>
+                        <div class="relative w-full aspect-[4/3] overflow-hidden border-2 border-charcoal mb-4 bg-paper">
+                            <img
+                                src="${p.image}"
+                                alt="${p.name} - ${p.badge}"
+                                class="w-full h-full object-cover object-center product-img-blur"
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x450/F7F7F5/121518?text=${encodeURIComponent(p.badge)}';"
+                            >
+                        </div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-extrabold px-3 py-1 border border-charcoal ${p.accent}">${p.badge}</span>
+                            <span class="text-xs font-bold text-stone-600">${p.unit}</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-charcoal mb-2">${p.name}</h3>
+                        <p class="text-sm text-stone-600 leading-relaxed mb-5">${p.desc}</p>
+                    </div>
+                    <div>
+                        <div class="flex items-baseline justify-between border-t-2 border-dashed border-charcoal/20 pt-4 mb-4">
+                            <span class="text-xs font-bold text-stone-600">මිල</span>
+                            <span class="text-2xl font-extrabold text-crimson">${formatLKR(p.price)}</span>
+                        </div>
+                        <button type="button" onclick="addToCart('${p.id}')" class="w-full bg-charcoal hover:bg-crimson text-white font-extrabold py-3.5 px-4 border-2 border-charcoal offset-btn flex items-center justify-center gap-2">
+                            <i data-lucide="plus-circle" class="w-5 h-5"></i>
+                            <span>කූඩයට එක් කරන්න</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`${product.name} (${product.badge}) කූඩයට එක් කළා!`);
+        }
+
+        function changeQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            ['navCartCount', 'mobileCartCount'].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.textContent = totalCount;
+                el.classList.toggle('hidden', totalCount === 0);
+            });
+
+            const clearBtn = document.getElementById('clearCartBtn');
+            const container = document.getElementById('cartItemsContainer');
+            const totalRow = document.getElementById('cartTotalRow');
+            const totalAmountEl = document.getElementById('cartTotalAmount');
+
+            if (cart.length === 0) {
+                clearBtn.classList.add('hidden');
+                totalRow.classList.add('hidden');
+                container.innerHTML = `<p class="text-stone-600 font-medium">තවම භාණ්ඩ තෝරාගෙන නැත. ඉහත නිෂ්පාදන වලින් එකක් කූඩයට එක් කරන්න.</p>`;
+                return;
+            }
+
+            clearBtn.classList.remove('hidden');
+            totalRow.classList.remove('hidden');
+            totalAmountEl.textContent = formatLKR(totalAmount);
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-white border-2 border-charcoal p-3">
+                    <div class="flex items-center gap-3">
+                        <img src="${item.image}" alt="${item.name}" class="w-12 h-12 object-cover border border-charcoal shrink-0">
+                        <div>
+                            <p class="font-extrabold text-charcoal">${item.name} <span class="text-xs text-crimson">(${item.badge})</span></p>
+                            <p class="text-xs text-stone-600 font-semibold">${formatLKR(item.price)} x ${item.qty} = ${formatLKR(item.price * item.qty)}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="changeQty('${item.id}', -1)" class="w-8 h-8 border-2 border-charcoal font-extrabold hover:bg-paper">-</button>
+                        <span class="w-6 text-center font-extrabold">${item.qty}</span>
+                        <button type="button" onclick="changeQty('${item.id}', 1)" class="w-8 h-8 border-2 border-charcoal font-extrabold hover:bg-paper">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('clearCartBtn').addEventListener('click', () => {
+            cart = [];
+            updateCartUI();
+            showToast('කූඩය හිස් කළා.');
+        });
+
+        document.getElementById('orderForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (cart.length === 0) {
+                showToast('කරුණාකර මුලින්ම භාණ්ඩයක් කූඩයට එක් කරන්න.');
+                return;
+            }
+
+            const name = document.getElementById('customerName').value.trim();
+            const phone = document.getElementById('customerPhone').value.trim();
+            const address = document.getElementById('customerAddress').value.trim();
+            const note = document.getElementById('orderNote').value.trim();
+
+            const itemsText = cart.map(i => `• ${i.name} (${i.badge}) x ${i.qty} = ${formatLKR(i.price * i.qty)}`).join('\n');
+            const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+            const message = [
+                '🛒 *කටුවන රෙදි බෝල - නව ඇණවුමක්*',
+                '',
+                itemsText,
+                `💰 *මුළු මුදල:* ${formatLKR(total)}`,
+                '',
+                `👤 *නම:* ${name}`,
+                `📞 *දුරකථන:* ${phone}`,
+                `📍 *ලිපිනය:* ${address}`,
+                note ? `📝 *සටහන්:* ${note}` : ''
+            ].filter(Boolean).join('\n');
+
+            const cleanWaNumber = WHATSAPP_NUMBER.replace(/\D/g, '');
+            const waUrl = `https://api.whatsapp.com/send?phone=${cleanWaNumber}&text=${encodeURIComponent(message)}`;
+
+            const box = document.getElementById('orderConfirmationBox');
+            const preview = document.getElementById('orderSummaryPreview');
+            const waLink = document.getElementById('whatsappDirectLink');
+
+            preview.textContent = message;
+            waLink.href = waUrl;
+            box.classList.remove('hidden');
+            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            // Popup block නොවන විදිහට WhatsApp open කරන්න
+            const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');
+            if (!opened) {
+                showToast('පණිවිඩය සූදානම් — "WhatsApp Open කරන්න" බොත්තම ඔබන්න.');
+            }
+        });
+
+        document.getElementById('copyOrderBtn').addEventListener('click', () => {
+            const text = document.getElementById('orderSummaryPreview').textContent;
+            navigator.clipboard?.writeText(text);
+            showToast('ඇණවුම් පණිවිඩය Copy කළා!');
+        });
+
+        // Live scroll blur intensity on header
+        const mainHeader = document.getElementById('mainHeader');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 24) {
+                mainHeader.style.backdropFilter = 'blur(18px) saturate(160%)';
+                mainHeader.style.webkitBackdropFilter = 'blur(18px) saturate(160%)';
+                mainHeader.style.backgroundColor = 'rgba(255, 255, 255, 0.74)';
+            } else {
+                mainHeader.style.backdropFilter = 'blur(12px) saturate(140%)';
+                mainHeader.style.webkitBackdropFilter = 'blur(12px) saturate(140%)';
+                mainHeader.style.backgroundColor = 'rgba(255, 255, 255, 0.86)';
+            }
+        }, { passive: true });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        document.getElementById('yearSpan').textContent = new Date().getFullYear();
+        renderProducts();
+        updateCartUI();
+        lucide.createIcons();
+    </script>
+</body>
+</html>
