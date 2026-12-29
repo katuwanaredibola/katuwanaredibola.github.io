@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>කටුවන රෙදි බෝල | මැෂිමෙන් නිමවූ ශක්තිමත් කල්පවතින රෙදි බෝල</title>
+    <meta name="description" content="කටුවන රෙදි බෝල - නවීන මැෂින් තාක්ෂණයෙන් නිමවන ලද ශක්තිමත්, කල්පවතින රෙදි බෝල. තොග සහ සිල්ලර ඇණවුම් සඳහා දිවයින පුරා බෙදාහැරීම.">
 
     <!-- Google Fonts: Gemunu Libre (Display Headings) & Noto Sans Sinhala (UI/Body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,17 +54,17 @@
         }
         /* Live Glass / Backdrop Blur Effects */
         .live-glass-header {
-            background-color: rgba(255, 255, 255, 0.82);
+            background-color: rgba(255, 255, 255, 0.86);
             backdrop-filter: blur(12px) saturate(140%);
             -webkit-backdrop-filter: blur(12px) saturate(140%);
         }
         .live-glass-panel {
-            background-color: rgba(255, 255, 255, 0.88);
+            background-color: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
         }
         .live-glass-toast {
-            background-color: rgba(18, 21, 24, 0.88);
+            background-color: rgba(18, 21, 24, 0.92);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
         }
@@ -84,7 +85,7 @@
         /* Sharp offset shadow for bold editorial cards */
         .offset-card {
             box-shadow: 6px 6px 0px #121518;
-            transition: transform 0.22s ease, box-shadow 0.22s ease, backdrop-filter 0.22s ease;
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
         }
         .offset-card:hover {
             transform: translate(-2px, -2px);
@@ -98,13 +99,13 @@
             transform: translate(2px, 2px);
             box-shadow: 2px 2px 0px #121518;
         }
-        /* Subtle live blur transition on product photos */
+        /* Subtle zoom transition on product photos */
         .product-img-blur {
-            transition: filter 0.35s ease, transform 0.35s ease;
+            transition: transform 0.35s ease, filter 0.35s ease;
         }
         .offset-card:hover .product-img-blur {
-            filter: blur(0.6px) saturate(1.08);
-            transform: scale(1.03);
+            filter: saturate(1.08);
+            transform: scale(1.04);
         }
     </style>
 </head>
@@ -122,10 +123,10 @@
                 <a href="#home" class="flex items-center shrink-0">
                     <div class="h-14 w-44 sm:w-52 bg-white/90 border-2 border-charcoal overflow-hidden flex items-center justify-center rounded-sm">
                         <img
-                            src="images/bola2.jpg"
+                            src="bola2.jpg"
                             alt="කටුවන රෙදි බෝල"
                             class="w-full h-full object-cover object-center"
-                            onerror="this.onerror=null; this.src='https://placehold.co/220x60/FFFFFF/121518?text=කටුවන+රෙදි+බෝල';"
+                            onerror="this.onerror=null; this.src='https://placehold.co/220x60/FFFFFF/121518?text=Katuwana+Redi+Bola';"
                         >
                     </div>
                 </a>
@@ -148,7 +149,7 @@
                         <i data-lucide="shopping-bag" class="w-5 h-5"></i>
                         <span id="mobileCartCount" class="hidden absolute -top-2 -right-2 bg-crimson text-white text-[10px] font-extrabold w-5 h-5 border border-charcoal flex items-center justify-center">0</span>
                     </a>
-                    <button id="mobileMenuBtn" class="p-2 border-2 border-charcoal bg-white/90 text-charcoal" aria-label="මෙනුව විවෘත කරන්න">
+                    <button id="mobileMenuBtn" type="button" class="p-2 border-2 border-charcoal bg-white/90 text-charcoal" aria-label="මෙනුව විවෘත කරන්න">
                         <i data-lucide="menu" class="w-6 h-6"></i>
                     </button>
                 </div>
@@ -222,10 +223,10 @@
 
                         <div class="relative w-full aspect-[4/3] overflow-hidden rounded-xl border-2 border-[#f59e0b] bg-charcoal shadow-2xl">
                             <img
-                                src="images/bola1.jpg"
+                                src="bola1.jpg"
                                 alt="කටුවන රෙදි බෝල"
                                 class="w-full h-full object-cover object-center rounded-xl"
-                                onerror="this.onerror=null; this.src='https://placehold.co/800x600/1D2227/F59E0B?text=Katuwana+Redi+Bola+(images/bola1.jpg)';"
+                                onerror="this.onerror=null; this.src='https://placehold.co/800x600/1D2227/F59E0B?text=Katuwana+Redi+Bola';"
                             >
                         </div>
 
@@ -478,7 +479,7 @@
                 badge: 'තොග',
                 price: 280,
                 unit: 'තොග මිල',
-                image: 'images/bola3.jpg',
+                image: 'bola3.jpg',
                 desc: 'ඇදෙන සුළු ශක්තිමත් දිගපටි රෙදි බෝල — තොග ඇණවුම් සඳහා.',
                 accent: 'bg-ochre text-charcoal'
             },
@@ -488,7 +489,7 @@
                 badge: 'සිල්ලර',
                 price: 330,
                 unit: 'සිල්ලර මිල',
-                image: 'images/bola3.jpg',
+                image: 'bola3.jpg',
                 desc: 'ඇදෙන සුළු ශක්තිමත් දිගපටි රෙදි බෝල — සිල්ලර ඇණවුම් සඳහා.',
                 accent: 'bg-crimson text-white'
             },
@@ -498,7 +499,7 @@
                 badge: 'තොග',
                 price: 310,
                 unit: 'තොග මිල',
-                image: 'images/bola4.jpg',
+                image: 'bola4.jpg',
                 desc: 'ඝනකම තනි පටි රෙදි බෝල — තොග ඇණවුම් සඳහා.',
                 accent: 'bg-charcoal text-ochre-light'
             },
@@ -508,7 +509,7 @@
                 badge: 'සිල්ලර',
                 price: 360,
                 unit: 'සිල්ලර මිල',
-                image: 'images/bola4.jpg',
+                image: 'bola4.jpg',
                 desc: 'ඝනකම තනි පටි රෙදි බෝල — සිල්ලර ඇණවුම් සඳහා.',
                 accent: 'bg-emerald-700 text-white'
             }
@@ -538,109 +539,163 @@
                                 src="${p.image}"
                                 alt="${p.name} - ${p.badge}"
                                 class="w-full h-full object-cover object-center product-img-blur"
-                                onerror="this.onerror=null; this.src='https://placehold.co/600x450/F7F7F5/121518?text=${encodeURIComponent(p.badge)}';"
+                                onerror="this.onerror=null; this.src='https://placehold.co/600x450/F7F7F5/121518?text=Katuwana+Redi+Bola';"
                             >
                         </div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="text-xs font-extrabold px-3 py-1 border border-charcoal ${p.accent}">${p.badge}</span>
-                            <span class="text-xs font-bold text-stone-600">${p.unit}</span>
+
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="inline-block text-xs font-extrabold px-2.5 py-1 border border-charcoal ${p.accent}">${p.badge}</span>
+                            <span class="text-xs font-bold text-stone-500">${p.unit}</span>
                         </div>
-                        <h3 class="text-xl font-extrabold text-charcoal mb-2">${p.name}</h3>
-                        <p class="text-sm text-stone-600 leading-relaxed mb-5">${p.desc}</p>
+
+                        <h3 class="text-lg font-extrabold text-charcoal leading-snug">${p.name}</h3>
+                        <p class="text-sm text-stone-600 mt-1.5 leading-relaxed">${p.desc}</p>
                     </div>
-                    <div>
-                        <div class="flex items-baseline justify-between border-t-2 border-dashed border-charcoal/20 pt-4 mb-4">
-                            <span class="text-xs font-bold text-stone-600">මිල</span>
+
+                    <div class="mt-5 pt-4 border-t-2 border-dashed border-charcoal/20">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-xs font-bold text-stone-500">ඒකක මිල</span>
                             <span class="text-2xl font-extrabold text-crimson">${formatLKR(p.price)}</span>
                         </div>
-                        <button type="button" onclick="addToCart('${p.id}')" class="w-full bg-charcoal hover:bg-crimson text-white font-extrabold py-3.5 px-4 border-2 border-charcoal offset-btn flex items-center justify-center gap-2">
-                            <i data-lucide="plus-circle" class="w-5 h-5"></i>
+                        <button
+                            type="button"
+                            onclick="addToCart('${p.id}')"
+                            class="w-full bg-charcoal hover:bg-crimson text-white font-extrabold text-sm py-3 border-2 border-charcoal offset-btn flex items-center justify-center gap-2 transition-colors"
+                        >
+                            <i data-lucide="plus" class="w-4 h-4"></i>
                             <span>කූඩයට එක් කරන්න</span>
                         </button>
                     </div>
                 </div>
             `).join('');
-            lucide.createIcons();
+
+            if (window.lucide) lucide.createIcons();
         }
 
         function addToCart(productId) {
             const product = products.find(p => p.id === productId);
             if (!product) return;
+
             const existing = cart.find(item => item.id === productId);
             if (existing) {
                 existing.qty += 1;
             } else {
                 cart.push({ ...product, qty: 1 });
             }
-            updateCartUI();
+
+            renderCart();
             showToast(`${product.name} (${product.badge}) කූඩයට එක් කළා!`);
         }
 
-        function changeQty(productId, delta) {
+        function updateQty(productId, delta) {
             const item = cart.find(i => i.id === productId);
             if (!item) return;
+
             item.qty += delta;
             if (item.qty <= 0) {
                 cart = cart.filter(i => i.id !== productId);
             }
-            updateCartUI();
+            renderCart();
         }
 
-        function updateCartUI() {
-            const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
-            const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+        function removeFromCart(productId) {
+            cart = cart.filter(i => i.id !== productId);
+            renderCart();
+        }
 
-            ['navCartCount', 'mobileCartCount'].forEach(id => {
-                const el = document.getElementById(id);
-                if (!el) return;
-                el.textContent = totalCount;
-                el.classList.toggle('hidden', totalCount === 0);
-            });
+        function clearCart() {
+            cart = [];
+            renderCart();
+            document.getElementById('orderConfirmationBox').classList.add('hidden');
+            showToast('කූඩය හිස් කළා.');
+        }
 
-            const clearBtn = document.getElementById('clearCartBtn');
+        function renderCart() {
             const container = document.getElementById('cartItemsContainer');
             const totalRow = document.getElementById('cartTotalRow');
-            const totalAmountEl = document.getElementById('cartTotalAmount');
+            const totalAmount = document.getElementById('cartTotalAmount');
+            const clearBtn = document.getElementById('clearCartBtn');
+            const navBadge = document.getElementById('navCartCount');
+            const mobileBadge = document.getElementById('mobileCartCount');
 
-            if (cart.length === 0) {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+            if (totalItems > 0) {
+                navBadge.textContent = totalItems;
+                navBadge.classList.remove('hidden');
+                mobileBadge.textContent = totalItems;
+                mobileBadge.classList.remove('hidden');
+                clearBtn.classList.remove('hidden');
+                totalRow.classList.remove('hidden');
+            } else {
+                navBadge.classList.add('hidden');
+                mobileBadge.classList.add('hidden');
                 clearBtn.classList.add('hidden');
                 totalRow.classList.add('hidden');
+            }
+
+            totalAmount.textContent = formatLKR(totalPrice);
+
+            if (cart.length === 0) {
                 container.innerHTML = `<p class="text-stone-600 font-medium">තවම භාණ්ඩ තෝරාගෙන නැත. ඉහත නිෂ්පාදන වලින් එකක් කූඩයට එක් කරන්න.</p>`;
                 return;
             }
 
-            clearBtn.classList.remove('hidden');
-            totalRow.classList.remove('hidden');
-            totalAmountEl.textContent = formatLKR(totalAmount);
-
             container.innerHTML = cart.map(item => `
-                <div class="flex flex-wrap items-center justify-between gap-3 bg-white border-2 border-charcoal p-3">
-                    <div class="flex items-center gap-3">
-                        <img src="${item.image}" alt="${item.name}" class="w-12 h-12 object-cover border border-charcoal shrink-0">
-                        <div>
-                            <p class="font-extrabold text-charcoal">${item.name} <span class="text-xs text-crimson">(${item.badge})</span></p>
-                            <p class="text-xs text-stone-600 font-semibold">${formatLKR(item.price)} x ${item.qty} = ${formatLKR(item.price * item.qty)}</p>
-                        </div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-3.5 border-2 border-charcoal">
+                    <div>
+                        <p class="font-extrabold text-charcoal">${item.name} <span class="text-xs font-bold text-crimson">(${item.badge})</span></p>
+                        <p class="text-xs text-stone-500 font-semibold">${formatLKR(item.price)} × ${item.qty} = <span class="text-charcoal font-extrabold">${formatLKR(item.price * item.qty)}</span></p>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <button type="button" onclick="changeQty('${item.id}', -1)" class="w-8 h-8 border-2 border-charcoal font-extrabold hover:bg-paper">-</button>
-                        <span class="w-6 text-center font-extrabold">${item.qty}</span>
-                        <button type="button" onclick="changeQty('${item.id}', 1)" class="w-8 h-8 border-2 border-charcoal font-extrabold hover:bg-paper">+</button>
+                    <div class="flex items-center gap-2 self-end sm:self-auto">
+                        <button type="button" onclick="updateQty('${item.id}', -1)" class="w-8 h-8 border-2 border-charcoal bg-paper hover:bg-stone-200 font-extrabold text-base flex items-center justify-center">−</button>
+                        <span class="w-8 text-center font-extrabold text-charcoal">${item.qty}</span>
+                        <button type="button" onclick="updateQty('${item.id}', 1)" class="w-8 h-8 border-2 border-charcoal bg-paper hover:bg-stone-200 font-extrabold text-base flex items-center justify-center">+</button>
+                        <button type="button" onclick="removeFromCart('${item.id}')" class="ml-1 p-1.5 text-crimson hover:bg-red-50 border border-transparent hover:border-crimson" aria-label="ඉවත් කරන්න">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
                     </div>
                 </div>
             `).join('');
+
+            if (window.lucide) lucide.createIcons();
         }
 
-        document.getElementById('clearCartBtn').addEventListener('click', () => {
-            cart = [];
-            updateCartUI();
-            showToast('කූඩය හිස් කළා.');
-        });
+        function buildOrderMessage(name, phone, address, note) {
+            const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const lines = [
+                '🛒 *නව ඇණවුමක් — කටුවන රෙදි බෝල*',
+                '--------------------------------',
+                '*තෝරාගත් භාණ්ඩ:*'
+            ];
 
-        document.getElementById('orderForm').addEventListener('submit', (e) => {
+            cart.forEach((item, idx) => {
+                lines.push(`${idx + 1}. ${item.name} (${item.badge}) × ${item.qty} = ${formatLKR(item.price * item.qty)}`);
+            });
+
+            lines.push('--------------------------------');
+            lines.push(`*මුළු මුදල: ${formatLKR(total)}*`);
+            lines.push('');
+            lines.push(`*නම:* ${name}`);
+            lines.push(`*දුරකථන:* ${phone}`);
+            lines.push(`*ලිපිනය:* ${address}`);
+            if (note) {
+                lines.push(`*අමතර සටහන්:* ${note}`);
+            }
+
+            return lines.join('\n');
+        }
+
+        // Event Listeners
+        document.getElementById('clearCartBtn').addEventListener('click', clearCart);
+
+        document.getElementById('orderForm').addEventListener('submit', function (e) {
             e.preventDefault();
+
             if (cart.length === 0) {
-                showToast('කරුණාකර මුලින්ම භාණ්ඩයක් කූඩයට එක් කරන්න.');
+                showToast('කරුණාකර පළමුව භාණ්ඩයක් කූඩයට එක් කරන්න.');
+                document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
                 return;
             }
 
@@ -649,72 +704,41 @@
             const address = document.getElementById('customerAddress').value.trim();
             const note = document.getElementById('orderNote').value.trim();
 
-            const itemsText = cart.map(i => `• ${i.name} (${i.badge}) x ${i.qty} = ${formatLKR(i.price * i.qty)}`).join('\n');
-            const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            const message = buildOrderMessage(name, phone, address, note);
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
-            const message = [
-                '🛒 *කටුවන රෙදි බෝල - නව ඇණවුමක්*',
-                '',
-                itemsText,
-                `💰 *මුළු මුදල:* ${formatLKR(total)}`,
-                '',
-                `👤 *නම:* ${name}`,
-                `📞 *දුරකථන:* ${phone}`,
-                `📍 *ලිපිනය:* ${address}`,
-                note ? `📝 *සටහන්:* ${note}` : ''
-            ].filter(Boolean).join('\n');
+            document.getElementById('orderSummaryPreview').textContent = message;
+            document.getElementById('whatsappDirectLink').href = waUrl;
+            document.getElementById('orderConfirmationBox').classList.remove('hidden');
+            document.getElementById('orderConfirmationBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
-            const cleanWaNumber = WHATSAPP_NUMBER.replace(/\D/g, '');
-            const waUrl = `https://api.whatsapp.com/send?phone=${cleanWaNumber}&text=${encodeURIComponent(message)}`;
-
-            const box = document.getElementById('orderConfirmationBox');
-            const preview = document.getElementById('orderSummaryPreview');
-            const waLink = document.getElementById('whatsappDirectLink');
-
-            preview.textContent = message;
-            waLink.href = waUrl;
-            box.classList.remove('hidden');
-            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-
-            // Popup block නොවන විදිහට WhatsApp open කරන්න
-            const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');
-            if (!opened) {
-                showToast('පණිවිඩය සූදානම් — "WhatsApp Open කරන්න" බොත්තම ඔබන්න.');
-            }
+            showToast('WhatsApp ඇණවුම් පණිවිඩය සූදානම්!');
         });
 
-        document.getElementById('copyOrderBtn').addEventListener('click', () => {
+        document.getElementById('copyOrderBtn').addEventListener('click', function () {
             const text = document.getElementById('orderSummaryPreview').textContent;
-            navigator.clipboard?.writeText(text);
-            showToast('ඇණවුම් පණිවිඩය Copy කළා!');
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('පණිවිඩය Copy කළා!');
+            }).catch(() => {
+                showToast('Copy කිරීමට නොහැකි විය. අතින් select කර copy කරන්න.');
+            });
         });
 
-        // Live scroll blur intensity on header
-        const mainHeader = document.getElementById('mainHeader');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 24) {
-                mainHeader.style.backdropFilter = 'blur(18px) saturate(160%)';
-                mainHeader.style.webkitBackdropFilter = 'blur(18px) saturate(160%)';
-                mainHeader.style.backgroundColor = 'rgba(255, 255, 255, 0.74)';
-            } else {
-                mainHeader.style.backdropFilter = 'blur(12px) saturate(140%)';
-                mainHeader.style.webkitBackdropFilter = 'blur(12px) saturate(140%)';
-                mainHeader.style.backgroundColor = 'rgba(255, 255, 255, 0.86)';
-            }
-        }, { passive: true });
-
-        // Mobile menu toggle
+        // Mobile Menu Toggle
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
         const mobileMenu = document.getElementById('mobileMenu');
-        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
         document.querySelectorAll('.mobile-link').forEach(link => {
             link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
         });
 
+        // Init
         document.getElementById('yearSpan').textContent = new Date().getFullYear();
         renderProducts();
-        updateCartUI();
-        lucide.createIcons();
+        renderCart();
+        if (window.lucide) lucide.createIcons();
     </script>
 </body>
 </html>
